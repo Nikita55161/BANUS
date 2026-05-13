@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANUS — Biological Association of Nairobi University Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+:root {
+  --bg: #f6fbf4;
+  --dark: #0c1f0f;
+  --green: #1c6e35;
+  --green-mid: #2a9b4d;
+  --green-light: #4ec86a;
+  --green-pale: #d4f5dc;
+  --amber: #c8880a;
+  --amber-pale: #fef3dc;
+  --white: #ffffff;
+  --text: #1a2e1d;
+  --muted: #5a7560;
+  --border: rgba(28,110,53,0.14);
+  --shadow: 0 4px 32px rgba(12,31,15,0.09);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lora',serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;font-family:inherit;}
+
+/* ═══════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════ */
+.page{display:none;animation:pageFade .4s ease both;}
+.page.active{display:block;}
+@keyframes pageFade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(246,251,244,0.94);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+#navbar.scrolled{box-shadow:var(--shadow);}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+}
+.nav-brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
+.nav-logo-mark{
+  width:42px;height:42px;background:var(--green);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:0.78rem;
+  color:#fff;letter-spacing:0.04em;flex-shrink:0;
+}
+.nav-brand-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--dark);letter-spacing:-0.01em;line-height:1.1;}
+.nav-brand-text span{display:block;font-family:'Space Mono',monospace;font-size:0.6rem;font-weight:400;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-top:1px;}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none;}
+.nav-links li a{
+  font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:600;
+  letter-spacing:0.04em;text-transform:uppercase;
+  padding:8px 14px;border-radius:6px;
+  color:var(--muted);transition:all .2s;
+}
+.nav-links li a:hover,.nav-links li a.active{color:var(--green);background:var(--green-pale);}
+.nav-cta{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;
+  letter-spacing:0.06em;text-transform:uppercase;
+  background:var(--green);color:#fff;
+  padding:10px 22px;border-radius:8px;border:none;
+  transition:background .2s,transform .15s;
+}
+.nav-cta:hover{background:var(--green-mid);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:.3s;}
+.mobile-menu{display:none;position:fixed;inset:0;top:68px;background:var(--bg);z-index:999;padding:24px 24px;flex-direction:column;gap:8px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--dark);padding:14px 0;border-bottom:1px solid var(--border);}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--green);}
+
+/* ═══════════════════════════════════════
+   COMMON COMPONENTS
+═══════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 40px;}
+.section{padding:90px 0;}
+.section-sm{padding:60px 0;}
+.section-label{
+  font-family:'Space Mono',monospace;font-size:0.68rem;
+  letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--green-mid);margin-bottom:10px;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(2rem,4vw,3rem);line-height:1.05;
+  letter-spacing:-0.025em;color:var(--dark);margin-bottom:18px;
+}
+.section-title em{font-family:'Lora',serif;font-style:italic;color:var(--green);font-weight:400;}
+.section-sub{font-size:1.05rem;color:var(--muted);max-width:560px;line-height:1.75;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:12px 26px;border-radius:8px;border:2px solid transparent;
+  transition:all .2s;cursor:pointer;
+}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green);}
+.btn-primary:hover{background:var(--green-mid);border-color:var(--green-mid);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--green);border-color:var(--green);}
+.btn-outline:hover{background:var(--green);color:#fff;transform:translateY(-2px);}
+.btn-white{background:#fff;color:var(--green);border-color:#fff;}
+.btn-white:hover{background:var(--green-pale);transform:translateY(-2px);}
+.tag{
+  display:inline-block;font-family:'Space Mono',monospace;font-size:0.68rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:var(--green-pale);color:var(--green);
+  padding:4px 12px;border-radius:100px;
+}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s;}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+.divider{height:1px;background:var(--border);margin:0;}
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.08s;}
+.reveal-delay-2{transition-delay:.16s;}
+.reveal-delay-3{transition-delay:.24s;}
+.reveal-delay-4{transition-delay:.32s;}
+
+/* ═══════════════════════════════════════
+   PAGE HERO VARIANTS
+═══════════════════════════════════════ */
+.page-hero{
+  min-height:52vh;display:flex;align-items:flex-end;
+  background:var(--dark);padding:90px 0 60px;position:relative;overflow:hidden;
+}
+.page-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 60% 40%,rgba(44,155,77,.22) 0%,transparent 70%);
+}
+.page-hero .container{position:relative;z-index:1;}
+.page-hero .section-label{color:var(--green-light);}
+.page-hero .section-title{color:#fff;}
+.page-hero .section-sub{color:rgba(255,255,255,.6);}
+
+/* ═══════════════════════════════════════
+   ██ HOME PAGE
+═══════════════════════════════════════ */
+/* Hero */
+.home-hero{
+  min-height:100vh;display:flex;align-items:center;
+  background:var(--dark);position:relative;overflow:hidden;padding-top:68px;
+}
+.home-hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 70% at 30% 50%,rgba(44,155,77,.18) 0%,transparent 65%),
+             radial-gradient(ellipse 50% 40% at 80% 20%,rgba(200,136,10,.1) 0%,transparent 60%);
+}
+.home-hero-pattern{
+  position:absolute;right:0;top:0;bottom:0;width:55%;opacity:.04;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(78,200,106,.4) 28px,rgba(78,200,106,.4) 29px),
+                   repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(78,200,106,.4) 28px,rgba(78,200,106,.4) 29px);
+}
+.home-hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hero-content{}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--green-light);margin-bottom:28px;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--green-light);}
+.hero-h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(3rem,5.5vw,5.2rem);line-height:.96;
+  letter-spacing:-.035em;color:#fff;margin-bottom:24px;
+}
+.hero-h1 span{color:var(--green-light);}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.62);line-height:1.78;max-width:440px;margin-bottom:36px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.07);border-radius:14px;overflow:hidden;margin-top:48px;}
+.hero-stat{background:rgba(255,255,255,.04);padding:20px 16px;text-align:center;}
+.hero-stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--green-light);line-height:1;}
+.hero-stat-label{font-family:'Space Mono',monospace;font-size:0.62rem;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+/* Hero visual */
+.hero-visual{position:relative;}
+.hero-dna{
+  width:100%;aspect-ratio:1;max-width:440px;margin:0 auto;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.dna-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(78,200,106,.22);
+  animation:ringPulse 4s ease-in-out infinite;
+}
+.dna-ring:nth-child(1){width:88%;height:88%;animation-delay:0s;}
+.dna-ring:nth-child(2){width:66%;height:66%;animation-delay:.6s;}
+.dna-ring:nth-child(3){width:44%;height:44%;animation-delay:1.2s;}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.4;}50%{transform:scale(1.04);opacity:.8;}}
+.dna-center{
+  width:160px;height:160px;background:var(--green);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;position:relative;z-index:1;
+  box-shadow:0 0 60px rgba(44,155,77,.4);
+}
+.dna-center-text{font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;color:#fff;letter-spacing:-.03em;}
+.dna-dot{
+  position:absolute;width:10px;height:10px;border-radius:50%;background:var(--green-light);
+  box-shadow:0 0 12px var(--green-light);
+}
+
+/* Home sections */
+.home-about{background:#fff;}
+.home-about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.about-img-block{position:relative;}
+.about-img-card{
+  background:var(--green);border-radius:20px;
+  padding:48px 36px;color:#fff;position:relative;overflow:hidden;
+}
+.about-img-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(255,255,255,.07);
+}
+.about-img-card-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:12px;}
+.about-img-card-sub{font-size:.95rem;opacity:.75;line-height:1.65;}
+.about-fact-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.about-fact{background:rgba(255,255,255,.1);border-radius:10px;padding:16px;}
+.about-fact-n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:var(--green-light);}
+.about-fact-l{font-size:.78rem;opacity:.7;margin-top:2px;}
+
+.objectives-list{list-style:none;padding:0;margin-top:28px;display:flex;flex-direction:column;gap:12px;}
+.objectives-list li{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;padding:16px 18px;
+  font-size:.92rem;line-height:1.6;
+}
+.obj-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.feature-card{
+  background:#fff;border:1px solid var(--border);border-radius:14px;
+  padding:32px 28px;transition:all .25s;position:relative;overflow:hidden;
+}
+.feature-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:var(--green);transform:scaleX(0);transform-origin:left;transition:.3s;
+}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.feature-card:hover::after{transform:scaleX(1);}
+.feature-icon{font-size:2rem;margin-bottom:16px;}
+.feature-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--dark);margin-bottom:10px;}
+.feature-body{font-size:.9rem;color:var(--muted);line-height:1.7;}
+
+/* Team preview */
+.team-preview{background:var(--dark);}
+.team-preview .section-title{color:#fff;}
+.team-preview .section-label{color:var(--green-light);}
+.team-preview .section-sub{color:rgba(255,255,255,.55);}
+.team-cards-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;}
+.team-mini{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:24px;text-align:center;transition:.25s;}
+.team-mini:hover{background:rgba(44,155,77,.15);border-color:rgba(78,200,106,.3);}
+.team-mini-avatar{width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;margin:0 auto 14px;}
+.team-mini-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:#fff;margin-bottom:4px;}
+.team-mini-role{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--green-light);letter-spacing:.1em;text-transform:uppercase;}
+
+/* Events preview */
+.events-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.event-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.25s;}
+.event-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.event-card-header{background:var(--green);padding:24px;position:relative;overflow:hidden;}
+.event-card-header::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.1);}
+.event-date{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.16em;color:rgba(255,255,255,.7);text-transform:uppercase;margin-bottom:6px;}
+.event-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:#fff;line-height:1.25;}
+.event-card-body{padding:20px 24px;}
+.event-desc{font-size:.88rem;color:var(--muted);line-height:1.65;}
+.event-tag-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+
+/* CTA Banner */
+.cta-banner{background:var(--green);padding:80px 0;text-align:center;position:relative;overflow:hidden;}
+.cta-banner::before{content:'';position:absolute;top:-60px;left:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06);}
+.cta-banner::after{content:'';position:absolute;bottom:-80px;right:-40px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05);}
+.cta-banner .container{position:relative;z-index:1;}
+.cta-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,3rem);color:#fff;letter-spacing:-.025em;margin-bottom:16px;}
+.cta-sub{font-size:1.05rem;color:rgba(255,255,255,.72);margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;}
+
+/* ═══════════════════════════════════════
+   ██ ABOUT PAGE
+═══════════════════════════════════════ */
+.about-story{background:#fff;}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+.story-text p{font-size:1rem;line-height:1.82;color:var(--text);margin-bottom:18px;}
+.story-text p:last-child{margin-bottom:0;}
+.value-cards{display:flex;flex-direction:column;gap:16px;}
+.value-card{
+  border:1px solid var(--border);border-radius:12px;padding:22px 24px;
+  display:flex;gap:18px;align-items:flex-start;transition:.2s;
+}
+.value-card:hover{border-color:var(--green-mid);background:var(--bg);}
+.value-icon{font-size:1.6rem;flex-shrink:0;}
+.value-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--dark);margin-bottom:4px;}
+.value-text{font-size:.88rem;color:var(--muted);line-height:1.6;}
+
+.constitution-section{background:var(--bg);}
+.article-accordion{margin-top:40px;display:flex;flex-direction:column;gap:12px;}
+.accordion-item{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.accordion-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;cursor:pointer;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.96rem;color:var(--dark);
+  transition:background .2s;
+}
+.accordion-header:hover{background:var(--bg);}
+.accordion-header .acc-num{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--green-mid);letter-spacing:.1em;margin-right:14px;}
+.accordion-arrow{font-size:.8rem;color:var(--green);transition:transform .3s;}
+.accordion-item.open .accordion-arrow{transform:rotate(180deg);}
+.accordion-body{display:none;padding:0 24px 22px;font-size:.92rem;color:var(--muted);line-height:1.75;}
+.accordion-item.open .accordion-body{display:block;}
+.accordion-body ul{padding-left:18px;margin-top:8px;}
+.accordion-body ul li{margin-bottom:6px;}
+
+/* ═══════════════════════════════════════
+   ██ TEAM PAGE
+═══════════════════════════════════════ */
+.team-section{background:#fff;}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;}
+.team-card{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  transition:transform .25s,box-shadow .25s;
+}
+.team-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.team-card-top{
+  height:140px;background:var(--green);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:0;position:relative;overflow:hidden;
+}
+.team-card-top::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.09);}
+.team-avatar{
+  width:88px;height:88px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:3px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;
+  position:absolute;bottom:-28px;
+}
+.team-card-body{padding:44px 24px 28px;text-align:center;}
+.team-card-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--dark);margin-bottom:4px;}
+.team-card-role{font-family:'Space Mono',monospace;font-size:.67rem;color:var(--green-mid);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;}
+.team-card-duties{list-style:none;padding:0;text-align:left;border-top:1px solid var(--border);padding-top:14px;}
+.team-card-duties li{font-size:.82rem;color:var(--muted);padding:4px 0 4px 16px;position:relative;}
+.team-card-duties li::before{content:'→';position:absolute;left:0;color:var(--green-mid);font-size:.7rem;top:5px;}
+
+/* ═══════════════════════════════════════
+   ██ EVENTS PAGE
+═══════════════════════════════════════ */
+.events-section{background:#fff;}
+.events-big-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px;}
+.event-big-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.25s;}
+.event-big-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.event-big-top{padding:32px 32px 28px;position:relative;overflow:hidden;}
+.event-big-top.green{background:var(--green);}
+.event-big-top.amber{background:var(--amber);}
+.event-big-top.dark{background:var(--dark);}
+.event-big-top.teal{background:#0e6b6b;}
+.event-big-top::after{content:'';position:absolute;bottom:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08);}
+.event-big-date{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.18em;color:rgba(255,255,255,.65);text-transform:uppercase;margin-bottom:8px;}
+.event-big-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;line-height:1.2;margin-bottom:10px;}
+.event-big-sub{font-size:.88rem;color:rgba(255,255,255,.68);line-height:1.6;}
+.event-big-body{background:#fff;padding:24px 32px;}
+.event-big-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;}
+.event-big-list li{font-size:.88rem;color:var(--muted);padding-left:18px;position:relative;line-height:1.6;}
+.event-big-list li::before{content:'◆';position:absolute;left:0;color:var(--green-mid);font-size:.5rem;top:6px;}
+.agenda-timeline{margin-top:72px;}
+.timeline{position:relative;padding-left:32px;margin-top:36px;}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--border);}
+.timeline-item{position:relative;margin-bottom:36px;}
+.timeline-dot{position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 3px var(--green-pale);}
+.timeline-item h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.96rem;color:var(--dark);margin-bottom:6px;}
+.timeline-item p{font-size:.88rem;color:var(--muted);line-height:1.65;}
+
+/* ═══════════════════════════════════════
+   ██ BLOG PAGE
+═══════════════════════════════════════ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;}
+.blog-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.25s;}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.blog-card-img{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;position:relative;overflow:hidden;
+}
+.blog-card-img.bio{background:linear-gradient(135deg,#d4f5dc,#a8eab2);}
+.blog-card-img.lab{background:linear-gradient(135deg,#dce8ff,#b8d4ff);}
+.blog-card-img.eco{background:linear-gradient(135deg,#fff3d4,#fde9b8);}
+.blog-card-img.micro{background:linear-gradient(135deg,#ffd4e0,#ffb8cc);}
+.blog-card-img.career{background:linear-gradient(135deg,#e8d4ff,#d0b8ff);}
+.blog-card-img.sport{background:linear-gradient(135deg,#d4f0ff,#b8e4ff);}
+.blog-card-body{padding:22px 24px;}
+.blog-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.blog-date{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);letter-spacing:.06em;}
+.blog-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--dark);line-height:1.3;margin-bottom:10px;}
+.blog-excerpt{font-size:.86rem;color:var(--muted);line-height:1.65;}
+.blog-read{
+  margin-top:16px;font-family:'Syne',sans-serif;font-weight:700;
+  font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--green);display:inline-flex;align-items:center;gap:6px;
+  transition:gap .2s;
+}
+.blog-read:hover{gap:10px;}
+
+/* ═══════════════════════════════════════
+   ██ GALLERY PAGE
+═══════════════════════════════════════ */
+.gallery-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.filter-btn{
+  font-family:'Syne',sans-serif;font-weight:600;font-size:.78rem;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 20px;border-radius:100px;border:1.5px solid var(--border);
+  background:#fff;color:var(--muted);cursor:pointer;transition:.2s;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--green);color:#fff;border-color:var(--green);}
+.gallery-masonry{
+  columns:3;column-gap:16px;margin-top:8px;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:16px;border-radius:12px;overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.gallery-item-inner{
+  background:var(--green-pale);position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.gallery-item-inner::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(12,31,15,0);transition:background .3s;
+}
+.gallery-item:hover .gallery-item-inner::after{background:rgba(12,31,15,.35);}
+.gallery-placeholder{
+  width:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;color:var(--green);
+}
+.gallery-placeholder .gal-icon{font-size:2.5rem;}
+.gallery-placeholder .gal-label{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green-mid);}
+.gallery-overlay{
+  position:absolute;inset:0;display:flex;align-items:flex-end;
+  padding:16px;opacity:0;transition:opacity .3s;
+}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-overlay-text{color:#fff;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;}
+
+/* ═══════════════════════════════════════
+   ██ CONTACT PAGE
+═══════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;align-items:start;}
+.contact-info-cards{display:flex;flex-direction:column;gap:16px;}
+.contact-info-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:12px;
+  padding:22px 24px;display:flex;gap:16px;align-items:flex-start;transition:.2s;
+}
+.contact-info-card:hover{border-color:var(--green-mid);}
+.contact-icon{font-size:1.5rem;flex-shrink:0;}
+.contact-label{font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dark);margin-bottom:4px;}
+.contact-value{font-size:.9rem;color:var(--muted);line-height:1.6;}
+.contact-form-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;}
+.contact-form-card h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--dark);margin-bottom:6px;}
+.contact-form-card p{font-size:.9rem;color:var(--muted);margin-bottom:28px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+.form-group label{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dark);}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  font-family:'Lora',serif;font-size:.9rem;
+  border:1.5px solid var(--border);border-radius:8px;
+  padding:12px 16px;background:var(--bg);color:var(--text);
+  outline:none;transition:border-color .2s,box-shadow .2s;resize:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--green-mid);box-shadow:0 0 0 3px rgba(44,155,77,.1);}
+.form-success{
+  display:none;text-align:center;padding:32px;
+  background:var(--green-pale);border-radius:10px;margin-top:16px;
+}
+.form-success h4{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--green);margin-bottom:8px;}
+.form-success p{font-size:.9rem;color:var(--muted);}
+.map-section{background:var(--bg);padding:72px 0;}
+.map-placeholder{
+  height:320px;background:var(--dark);border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;color:#fff;margin-top:36px;position:relative;overflow:hidden;
+}
+.map-placeholder::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(44,155,77,.2),transparent);}
+.map-icon{font-size:3rem;position:relative;}
+.map-text{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);position:relative;}
+.map-address{font-family:'Lora',serif;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.75);position:relative;text-align:center;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+#footer{background:var(--dark);color:rgba(255,255,255,.65);padding:72px 0 0;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px;}
+.footer-brand .nav-logo-mark{width:52px;height:52px;font-size:.9rem;margin-bottom:16px;}
+.footer-brand p{font-size:.88rem;line-height:1.7;max-width:280px;margin-top:12px;}
+.footer-brand .slogan{
+  display:inline-block;font-family:'Lora',serif;font-style:italic;
+  color:var(--green-light);font-size:.9rem;margin-top:12px;
+}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:18px;}
+.footer-col ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{font-size:.87rem;color:rgba(255,255,255,.5);transition:color .2s;cursor:pointer;}
+.footer-col ul li a:hover{color:var(--green-light);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-bottom-left{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:rgba(255,255,255,.3);}
+.footer-bottom-right{font-size:.78rem;color:rgba(255,255,255,.3);}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .home-hero .container{grid-template-columns:1fr;gap:40px;}
+  .hero-visual{display:none;}
+  .team-cards-row{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .container{padding:0 20px;}
+  .section{padding:60px 0;}
+  .grid-2,.grid-3,.grid-4,.home-about-grid,.story-grid,.contact-grid,.events-big-grid{grid-template-columns:1fr;}
+  .features-grid,.team-grid,.blog-grid{grid-template-columns:1fr 1fr;}
+  .gallery-masonry{columns:2;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .team-cards-row{grid-template-columns:repeat(2,1fr);}
+  .about-fact-row{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .features-grid,.team-grid,.blog-grid{grid-template-columns:1fr;}
+  .gallery-masonry{columns:1;}
+  .footer-grid{grid-template-columns:1fr;}
+  .events-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="navigate('home')">
+      <div class="nav-logo-mark">B</div>
+      <div class="nav-brand-text">BANUS<span>Nurturing Biological Minds</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="navigate('home');return false;" data-page="home">Home</a></li>
+      <li><a href="#" onclick="navigate('about');return false;" data-page="about">About</a></li>
+      <li><a href="#" onclick="navigate('team');return false;" data-page="team">Team</a></li>
+      <li><a href="#" onclick="navigate('events');return false;" data-page="events">Events</a></li>
+      <li><a href="#" onclick="navigate('gallery');return false;" data-page="gallery">Gallery</a></li>
+      <li><a href="#" onclick="navigate('blog');return false;" data-page="blog">Blog</a></li>
+      <li><a href="#" onclick="navigate('contact');return false;" data-page="contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="navigate('contact')">Join BANUS</button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="navigate('home');return false;" data-page="home">Home</a>
+  <a href="#" onclick="navigate('about');return false;" data-page="about">About</a>
+  <a href="#" onclick="navigate('team');return false;" data-page="team">Team</a>
+  <a href="#" onclick="navigate('events');return false;" data-page="events">Events</a>
+  <a href="#" onclick="navigate('gallery');return false;" data-page="gallery">Gallery</a>
+  <a href="#" onclick="navigate('blog');return false;" data-page="blog">Blog</a>
+  <a href="#" onclick="navigate('contact');return false;" data-page="contact">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="home-hero">
+    <div class="home-hero-bg"></div>
+    <div class="home-hero-pattern"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">University of Nairobi · Dept. of Biology</div>
+        <h1 class="hero-h1">Nurturing<br><span>Biological</span><br>Minds</h1>
+        <p class="hero-desc">BANUS is the professional student association for biology students at the University of Nairobi — fostering academic excellence, research, and career development.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigate('about')">Discover BANUS</button>
+          <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.3);" onclick="navigate('events')">Upcoming Events</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">300+</div><div class="hero-stat-label">Members</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">8+</div><div class="hero-stat-label">Partner Orgs</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">Agenda Goals</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-dna">
+          <div class="dna-ring"></div>
+          <div class="dna-ring"></div>
+          <div class="dna-ring"></div>
+          <div class="dna-center"><div class="dna-center-text">🧬</div></div>
+          <div class="dna-dot" style="top:12%;left:50%;transform:translateX(-50%);"></div>
+          <div class="dna-dot" style="top:50%;right:6%;"></div>
+          <div class="dna-dot" style="bottom:14%;left:50%;transform:translateX(-50%);"></div>
+          <div class="dna-dot" style="top:50%;left:6%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section class="section home-about">
+    <div class="container">
+      <div class="home-about-grid">
+        <div class="about-img-block reveal">
+          <div class="about-img-card">
+            <div class="about-img-card-title">Who We Are</div>
+            <div class="about-img-card-sub">A non-political, student-based professional organization in the Faculty of Science and Technology, University of Nairobi.</div>
+            <div class="about-fact-row">
+              <div class="about-fact"><div class="about-fact-n">2026</div><div class="about-fact-l">Current Academic Year</div></div>
+              <div class="about-fact"><div class="about-fact-n">Dept.</div><div class="about-fact-l">of Biology, UoN</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="section-label">Our Purpose</div>
+          <h2 class="section-title">Built for <em>Biology Students</em></h2>
+          <p class="section-sub">BANUS promotes practical biology, sustainable development, and student networking across fields like biotechnology, hydrobiology, and taxonomy.</p>
+          <ul class="objectives-list" style="margin-top:24px;">
+            <li><span class="obj-icon">🎓</span>Promote academic, social, and professional interests of all Biology students</li>
+            <li><span class="obj-icon">🔬</span>Organize lab exposure, seminars, and research activities</li>
+            <li><span class="obj-icon">🌿</span>Promote environmental awareness and conservation</li>
+            <li><span class="obj-icon">🤝</span>Facilitate networking with alumni, faculty, and professionals</li>
+          </ul>
+          <button class="btn btn-outline" style="margin-top:28px;" onclick="navigate('about')">Read Full Story →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <div style="text-align:center;">
+        <div class="section-label reveal">What We Do</div>
+        <h2 class="section-title reveal">Key Focus <em>Areas</em></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal"><div class="feature-icon">🏛️</div><div class="feature-title">Internship Advocacy</div><div class="feature-body">We connect Biology students with verified attachment and internship opportunities at KEMRI, KALRO, ICIPE, KMFRI, and more.</div></div>
+        <div class="feature-card reveal reveal-delay-1"><div class="feature-icon">🔬</div><div class="feature-title">Lab & Research Exposure</div><div class="feature-body">Practical seminars and connections with research institutions ensure students get hands-on scientific experience beyond the classroom.</div></div>
+        <div class="feature-card reveal reveal-delay-2"><div class="feature-icon">📈</div><div class="feature-title">Career Growth</div><div class="feature-body">CV writing, LinkedIn development, research proposal writing, and mentorship talks with professionals and alumni to prep students for the workforce.</div></div>
+        <div class="feature-card reveal"><div class="feature-icon">🧬</div><div class="feature-title">Student Research</div><div class="feature-body">Scientific forums where students present ideas, share findings, and engage with cutting-edge trends in microbiology, ecology, and genetics.</div></div>
+        <div class="feature-card reveal reveal-delay-1"><div class="feature-icon">🗣️</div><div class="feature-title">Welfare Representation</div><div class="feature-body">Acting as a responsible bridge between students and the Department on academic fairness, resources, timetabling, and general welfare.</div></div>
+        <div class="feature-card reveal reveal-delay-2"><div class="feature-icon">🌐</div><div class="feature-title">Events & Networking</div><div class="feature-body">Biology Awareness Week, sports activities, team-building events, and professional networking to build a strong, united community.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM PREVIEW -->
+  <section class="section team-preview">
+    <div class="container">
+      <div class="section-label">Leadership</div>
+      <h2 class="section-title">Meet the <em>SRC Team</em></h2>
+      <p class="section-sub">The Student Representative Council leads BANUS — driving all academic, professional, and social initiatives for Biology students.</p>
+      <div class="team-cards-row">
+        <div class="team-mini reveal"><div class="team-mini-avatar">K</div><div class="team-mini-name">Kayce</div><div class="team-mini-role">Chairperson</div></div>
+        <div class="team-mini reveal reveal-delay-1"><div class="team-mini-avatar">V</div><div class="team-mini-name">Vice Chair</div><div class="team-mini-role">Vice Chairperson</div></div>
+        <div class="team-mini reveal reveal-delay-2"><div class="team-mini-avatar">S</div><div class="team-mini-name">Sec. General</div><div class="team-mini-role">Secretary General</div></div>
+        <div class="team-mini reveal reveal-delay-3"><div class="team-mini-avatar">P</div><div class="team-mini-name">Publicity Sec.</div><div class="team-mini-role">Publicity Secretary</div></div>
+      </div>
+      <div style="margin-top:36px;"><button class="btn btn-outline" style="color:var(--green-light);border-color:rgba(78,200,106,.4);" onclick="navigate('team')">View Full Team →</button></div>
+    </div>
+  </section>
+
+  <!-- EVENTS PREVIEW -->
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="section-label reveal">Upcoming</div>
+      <h2 class="section-title reveal">Latest <em>Events</em></h2>
+      <div class="events-row">
+        <div class="event-card reveal">
+          <div class="event-card-header"><div class="event-date">📅 Semester 1 · 2026</div><div class="event-title">Biology Awareness Week</div></div>
+          <div class="event-card-body"><div class="event-desc">Exhibitions, scientific talks, practical demos, and student presentations showcasing biology's role in solving real-world challenges.</div><div class="event-tag-row"><span class="tag">Academic</span><span class="tag">Exhibition</span></div></div>
+        </div>
+        <div class="event-card reveal reveal-delay-1">
+          <div class="event-card-header" style="background:var(--amber);"><div class="event-date">📅 Ongoing · 2026</div><div class="event-title">Career Mentorship Forum</div></div>
+          <div class="event-card-body"><div class="event-desc">CV writing, LinkedIn profiles, scientific presentations, and career talks with professionals and alumni in biological fields.</div><div class="event-tag-row"><span class="tag">Career</span><span class="tag">Workshop</span></div></div>
+        </div>
+        <div class="event-card reveal reveal-delay-2">
+          <div class="event-card-header" style="background:#1a4a6b;"><div class="event-date">📅 TBA · 2026</div><div class="event-title">BANUS Sports Day</div></div>
+          <div class="event-card-body"><div class="event-desc">Friendly competitions, outdoor activities, and team-building events bringing Biology students together across all academic years.</div><div class="event-tag-row"><span class="tag">Sports</span><span class="tag">Social</span></div></div>
+        </div>
+      </div>
+      <div style="margin-top:36px;"><button class="btn btn-outline" onclick="navigate('events')">All Events →</button></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <div class="container">
+      <h2 class="cta-title">Ready to Join BANUS?</h2>
+      <p class="cta-sub">Be part of a thriving community of Biology students. Open to all registered students of the Department of Biology, University of Nairobi.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-white" onclick="navigate('contact')">Join Now</button>
+        <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4);" onclick="navigate('about')">Learn More</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end home -->
+
+<!-- ══════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero" style="padding-top:68px;">
+    <div class="container">
+      <div class="section-label">Who We Are</div>
+      <h1 class="section-title" style="color:#fff;">About <em>BANUS</em></h1>
+      <p class="section-sub">The Biological Association of Nairobi University Students — building the next generation of biological scientists.</p>
+    </div>
+  </div>
+
+  <section class="section about-story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text reveal">
+          <div class="section-label">Our Story</div>
+          <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">A Community Built on <em>Science</em></h2>
+          <p>BANUS — the Biological Association of Nairobi University Students — is a non-political, student-based professional organization within the University of Nairobi's Department of Biology, Faculty of Science and Technology.</p>
+          <p>We promote practical biology, sustainable development, and student networking in fields like biotechnology, hydrobiology, taxonomy, microbiology, entomology, and environmental conservation.</p>
+          <p>Our association comprises students, lecturers, and alumni affiliated with the School of Biological Sciences at the University of Nairobi, all united under the slogan: <strong><em>"Nurturing Biological Minds."</em></strong></p>
+          <p>Our mission is to foster academic excellence, career development, and social responsibility among our members through impactful projects, workshops, and community initiatives.</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="section-label">Our Values</div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--dark);margin-bottom:24px;">What Drives Us</h3>
+          <div class="value-cards">
+            <div class="value-card"><div class="value-icon">🎯</div><div><div class="value-title">Academic Excellence</div><div class="value-text">We champion rigorous academic engagement and support systems that help every student thrive in their biological sciences education.</div></div></div>
+            <div class="value-card"><div class="value-icon">🔬</div><div><div class="value-title">Practical Science</div><div class="value-text">Beyond theory — we create opportunities for real lab work, field research, and exposure to professional scientific environments.</div></div></div>
+            <div class="value-card"><div class="value-icon">🤝</div><div><div class="value-title">Community & Inclusion</div><div class="value-text">BANUS is open to all registered Biology students. We build community across all academic years through events and peer support.</div></div></div>
+            <div class="value-card"><div class="value-icon">🌿</div><div><div class="value-title">Environmental Responsibility</div><div class="value-text">We promote environmental awareness and conservation efforts within the University community and beyond.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP -->
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <div class="section-label reveal">Membership</div>
+      <h2 class="section-title reveal">Join the <em>Community</em></h2>
+      <div class="grid-2" style="margin-top:40px;gap:24px;">
+        <div class="card reveal" style="padding:32px;">
+          <div style="font-size:2rem;margin-bottom:14px;">🎓</div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--dark);margin-bottom:10px;">Ordinary Membership</h3>
+          <p style="font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">Open to all undergraduate students actively registered in the Department of Biology.</p>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;">
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);">✓</span> Full voting rights</li>
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);">✓</span> Eligible to hold elective office</li>
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);">✓</span> Access to all BANUS resources & events</li>
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);">✓</span> Right to petition the SRC</li>
+          </ul>
+        </div>
+        <div class="card reveal reveal-delay-1" style="padding:32px;">
+          <div style="font-size:2rem;margin-bottom:14px;">🏛️</div>
+          <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--dark);margin-bottom:10px;">Associate Membership</h3>
+          <p style="font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">Open to postgraduate students or alumni of the Department of Biology who wish to support the association.</p>
+          <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;">
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);">✓</span> Access to BANUS events and programs</li>
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);">✓</span> Contribute to mentorship initiatives</li>
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--green);">✓</span> Support the BANUS community</li>
+            <li style="font-size:.86rem;color:var(--text);padding-left:18px;position:relative;"><span style="position:absolute;left:0;color:var(--amber);">—</span> No voting rights or elective office</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:32px;text-align:center;">
+        <button class="btn btn-primary" onclick="navigate('contact')">Register as a Member</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTITUTION HIGHLIGHTS -->
+  <section class="constitution-section section">
+    <div class="container">
+      <div class="section-label reveal">Governance</div>
+      <h2 class="section-title reveal">Our <em>Constitution</em></h2>
+      <p class="section-sub reveal">BANUS operates under a formal constitution approved by the University of Nairobi authorities. Here are the key articles.</p>
+      <div class="article-accordion reveal">
+        <div class="accordion-item open">
+          <div class="accordion-header" onclick="toggleAccordion(this)"><span><span class="acc-num">Art. 5</span>Aims & Objectives</span><span class="accordion-arrow">▼</span></div>
+          <div class="accordion-body">BANUS aims to promote the academic, social, and professional interests of Biology students; foster community; organize study groups and seminars; facilitate networking with alumni and professionals; promote environmental awareness; and represent members to the Department and University administration.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)"><span><span class="acc-num">Art. 12</span>General Meetings</span><span class="accordion-arrow">▼</span></div>
+          <div class="accordion-body">The General Meeting is the supreme authority of BANUS. An Annual General Meeting (AGM) is held each academic year in Semester 1. A Special General Meeting (SGM) can be called by the SRC or by written request from at least 1/3 of ordinary members. Quorum for AGM: 1/3 of ordinary members or 50, whichever is less.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)"><span><span class="acc-num">Art. 18</span>Elections</span><span class="accordion-arrow">▼</span></div>
+          <div class="accordion-body">SRC elections are held annually towards the end of the academic year, overseen by an independent Electoral Commission. All ordinary members have the right to vote. Elections are conducted by secret ballot or approved electronic voting system to ensure fairness and confidentiality.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)"><span><span class="acc-num">Art. 27</span>Sources of Funds</span><span class="accordion-arrow">▼</span></div>
+          <div class="accordion-body">BANUS funds are derived from membership fees and annual subscriptions, donations, grants and sponsorships from aligned organizations, fundraising activities, and any other legitimate sources approved by the SRC.</div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header" onclick="toggleAccordion(this)"><span><span class="acc-num">Art. 30</span>Amendments</span><span class="accordion-arrow">▼</span></div>
+          <div class="accordion-body">The Constitution may be amended by a two-thirds (2/3) majority vote at a General Meeting. Proposed amendments must be submitted to the Secretary General at least 21 days before the meeting and circulated to all ordinary members at least 14 days in advance.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end about -->
+
+<!-- ══════════════════════════════════
+     TEAM PAGE
+══════════════════════════════════ -->
+<div id="page-team" class="page">
+  <div class="page-hero" style="padding-top:68px;">
+    <div class="container">
+      <div class="section-label">Leadership</div>
+      <h1 class="section-title" style="color:#fff;">Our <em>Team</em></h1>
+      <p class="section-sub">The elected Student Representative Council guiding BANUS through the 2026/2027 academic year.</p>
+    </div>
+  </div>
+
+  <section class="section team-section">
+    <div class="container">
+      <div class="section-label reveal">SRC Officials</div>
+      <h2 class="section-title reveal">Student Representative <em>Council</em></h2>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-card-top" style="background:var(--green);"><div class="team-avatar">K</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">Kayce</div>
+            <div class="team-card-role">Chairperson</div>
+            <ul class="team-card-duties">
+              <li>Chief executive officer & spokesperson</li>
+              <li>Presides over all SRC & General Meetings</li>
+              <li>Represents BANUS at all functions</li>
+              <li>Bank account signatory</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-card-top" style="background:#1a4a6b;"><div class="team-avatar">V</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">Vice Chairperson</div>
+            <div class="team-card-role">Vice Chairperson</div>
+            <ul class="team-card-duties">
+              <li>Assists and acts for Chairperson</li>
+              <li>Coordinates specific projects</li>
+              <li>Assumes office in case of vacancy</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-card-top" style="background:#5a2d82;"><div class="team-avatar">S</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">Secretary General</div>
+            <div class="team-card-role">Secretary General</div>
+            <ul class="team-card-duties">
+              <li>Official correspondence & record-keeping</li>
+              <li>Minutes of all SRC & General Meetings</li>
+              <li>Maintains register of members</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card-top" style="background:#7a3020;"><div class="team-avatar">O</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">Organizing Secretary</div>
+            <div class="team-card-role">Organizing Secretary</div>
+            <ul class="team-card-duties">
+              <li>Planning and executing all events</li>
+              <li>Manages logistics for activities</li>
+              <li>Oversees member welfare during events</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-card-top" style="background:#0e6b6b;"><div class="team-avatar">P</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">Publicity Secretary</div>
+            <div class="team-card-role">Publicity Secretary</div>
+            <ul class="team-card-duties">
+              <li>Publicises all BANUS activities</li>
+              <li>Manages social media & notice boards</li>
+              <li>Designs promotional materials</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-card-top" style="background:#6b6b0e;"><div class="team-avatar">1</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">1st Year Representative</div>
+            <div class="team-card-role">Year Representative</div>
+            <ul class="team-card-duties">
+              <li>Represents first-year students</li>
+              <li>Liaisons between 1st years & SRC</li>
+              <li>Assists integration of new students</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card-top" style="background:#3d6b0e;"><div class="team-avatar">2</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">2nd Year Representative</div>
+            <div class="team-card-role">Year Representative</div>
+            <ul class="team-card-duties">
+              <li>Represents second-year students</li>
+              <li>Liaisons between 2nd years & SRC</li>
+              <li>Communicates relevant information</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-1">
+          <div class="team-card-top" style="background:#0e3d6b;"><div class="team-avatar">3</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">3rd Year Representative</div>
+            <div class="team-card-role">Year Representative</div>
+            <ul class="team-card-duties">
+              <li>Represents third-year students</li>
+              <li>Liaisons between 3rd years & SRC</li>
+              <li>Communicates relevant information</li>
+            </ul>
+          </div>
+        </div>
+        <div class="team-card reveal reveal-delay-2">
+          <div class="team-card-top" style="background:#6b0e3d;"><div class="team-avatar">4</div></div>
+          <div class="team-card-body">
+            <div class="team-card-name">4th Year Representative</div>
+            <div class="team-card-role">Year Representative</div>
+            <ul class="team-card-duties">
+              <li>Represents final-year students</li>
+              <li>Focuses on career & alumni relations</li>
+              <li>Liaisons between 4th years & SRC</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Vision -->
+  <section class="section" style="background:var(--dark);">
+    <div class="container">
+      <div class="section-label" style="color:var(--green-light);">2026/2027 Agenda</div>
+      <h2 class="section-title" style="color:#fff;">Team Vision <em>Agenda</em></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.55);">Kayce's leadership team is committed to seven key pillars that will transform the BANUS experience for all Biology students.</p>
+      <div class="features-grid" style="margin-top:40px;">
+        <div class="feature-card reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);"><div class="feature-icon">🏛️</div><div class="feature-title" style="color:#fff;">Internship & Attachment</div><div class="feature-body" style="color:rgba(255,255,255,.5);">Building a clear, reliable system for sharing verified attachment opportunities from KEMRI, KALRO, ICIPE, and more.</div></div>
+        <div class="feature-card reveal reveal-delay-1" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);"><div class="feature-icon">🔬</div><div class="feature-title" style="color:#fff;">Lab & Research Exposure</div><div class="feature-body" style="color:rgba(255,255,255,.5);">Practical seminars and connections with research institutions for hands-on scientific experience.</div></div>
+        <div class="feature-card reveal reveal-delay-2" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);"><div class="feature-icon">📈</div><div class="feature-title" style="color:#fff;">Career Growth</div><div class="feature-body" style="color:rgba(255,255,255,.5);">Workshops on CV writing, LinkedIn, research proposals, and career mentorship with professionals.</div></div>
+        <div class="feature-card reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);"><div class="feature-icon">🧬</div><div class="feature-title" style="color:#fff;">Research & Innovation</div><div class="feature-body" style="color:rgba(255,255,255,.5);">Student-led research forums exploring microbiology, biotech, ecology, genetics, and environmental biology.</div></div>
+        <div class="feature-card reveal reveal-delay-1" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);"><div class="feature-icon">🗣️</div><div class="feature-title" style="color:#fff;">Welfare Representation</div><div class="feature-body" style="color:rgba(255,255,255,.5);">Professional advocacy for students' academic concerns — resources, practical sessions, timetabling, and fairness.</div></div>
+        <div class="feature-card reveal reveal-delay-2" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);"><div class="feature-icon">📚</div><div class="feature-title" style="color:#fff;">Peer Mentorship</div><div class="feature-body" style="color:rgba(255,255,255,.5);">Senior students and lecturers supporting juniors with study techniques, unit advice, and academic survival tips.</div></div>
+      </div>
+    </div>
+  </section>
+</div><!-- end team -->
+
+<!-- ══════════════════════════════════
+     EVENTS PAGE
+══════════════════════════════════ -->
+<div id="page-events" class="page">
+  <div class="page-hero" style="padding-top:68px;">
+    <div class="container">
+      <div class="section-label">What's Happening</div>
+      <h1 class="section-title" style="color:#fff;">Events & <em>Activities</em></h1>
+      <p class="section-sub">Academic forums, career workshops, sports days, and more — there's always something happening at BANUS.</p>
+    </div>
+  </div>
+
+  <section class="section events-section">
+    <div class="container">
+      <div class="section-label reveal">2026/2027 Highlights</div>
+      <h2 class="section-title reveal">Flagship <em>Events</em></h2>
+      <div class="events-big-grid">
+        <div class="event-big-card reveal">
+          <div class="event-big-top green">
+            <div class="event-big-date">📅 Semester 1 · 2026</div>
+            <div class="event-big-title">Biology Awareness Week</div>
+            <div class="event-big-sub">A full week dedicated to showcasing the power of biological sciences.</div>
+          </div>
+          <div class="event-big-body">
+            <ul class="event-big-list">
+              <li>Scientific exhibitions by students and departments</li>
+              <li>Talks by researchers and industry professionals</li>
+              <li>Live practical demonstrations in key biology fields</li>
+              <li>Environmental awareness campaigns on campus</li>
+              <li>Student project and research presentations</li>
+            </ul>
+            <div style="margin-top:18px;"><span class="tag">Academic</span> <span class="tag">Exhibition</span> <span class="tag">Awareness</span></div>
+          </div>
+        </div>
+        <div class="event-big-card reveal reveal-delay-1">
+          <div class="event-big-top amber">
+            <div class="event-big-date">📅 Throughout the Year</div>
+            <div class="event-big-title">Career Mentorship Forum</div>
+            <div class="event-big-sub">Professional development workshops designed for Biology students entering the workforce.</div>
+          </div>
+          <div class="event-big-body">
+            <ul class="event-big-list">
+              <li>CV writing sessions with practical feedback</li>
+              <li>LinkedIn and professional profile development</li>
+              <li>Research proposal writing workshops</li>
+              <li>Scientific presentation skills training</li>
+              <li>Career mentorship talks with professionals & alumni</li>
+            </ul>
+            <div style="margin-top:18px;"><span class="tag">Career</span> <span class="tag">Workshop</span> <span class="tag">Mentorship</span></div>
+          </div>
+        </div>
+        <div class="event-big-card reveal">
+          <div class="event-big-top dark">
+            <div class="event-big-date">📅 TBA · 2026</div>
+            <div class="event-big-title">Research & Innovation Forum</div>
+            <div class="event-big-sub">Student-led scientific engagement with researchers and cutting-edge trends.</div>
+          </div>
+          <div class="event-big-body">
+            <ul class="event-big-list">
+              <li>Student research idea presentations</li>
+              <li>Engagement with microbiology and biotech experts</li>
+              <li>Panel discussions on ecology and genetics</li>
+              <li>Connecting with KEMRI and lab research centres</li>
+              <li>Exposure to modern scientific techniques</li>
+            </ul>
+            <div style="margin-top:18px;"><span class="tag">Research</span> <span class="tag">Science</span></div>
+          </div>
+        </div>
+        <div class="event-big-card reveal reveal-delay-1">
+          <div class="event-big-top teal">
+            <div class="event-big-date">📅 TBA · 2026</div>
+            <div class="event-big-title">BANUS Sports Day</div>
+            <div class="event-big-sub">Bringing Biology students together through sport, play, and team spirit.</div>
+          </div>
+          <div class="event-big-body">
+            <ul class="event-big-list">
+              <li>Friendly inter-year sports competitions</li>
+              <li>Fun outdoor group activities</li>
+              <li>Team-building challenges</li>
+              <li>Building cross-year relationships & unity</li>
+              <li>Promoting physical and mental wellness</li>
+            </ul>
+            <div style="margin-top:18px;"><span class="tag">Sports</span> <span class="tag">Social</span> <span class="tag">Wellness</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship agenda timeline -->
+  <section class="section" style="background:var(--bg);">
+    <div class="container">
+      <div class="section-label reveal">Internship Roadmap</div>
+      <h2 class="section-title reveal">Attachment & Internship <em>Plan</em></h2>
+      <p class="section-sub reveal">Team Vision's structured approach to securing quality attachment opportunities for Biology students.</p>
+      <div class="agenda-timeline">
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h4>Formal Institutional Outreach</h4>
+            <p>Reach out formally to KEMRI, KALRO, ICIPE, KEPHIS, KMFRI, KEFRI, NEMA, and ILRI to seek placement opportunities for Biology students.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h4>Departmental Partnership</h4>
+            <p>Work closely with the Department of Biological Sciences to strengthen and formalize institutional connections and advocate for more attachment slots.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h4>Opportunity Verification & Publishing</h4>
+            <p>Build a reliable system for sharing verified opportunities with timely updates, clear application procedures, and deadline reminders.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h4>Alumni & Senior Student Guidance</h4>
+            <p>Engage alumni and senior students to guide applicants through the process — from document preparation to interview readiness.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h4>Ongoing Coordinator Relationships</h4>
+            <p>Build lasting professional contacts with attachment coordinators at partner institutions to ensure a steady pipeline of opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end events -->
+
+<!-- ══════════════════════════════════
+     GALLERY PAGE
+══════════════════════════════════ -->
+<div id="page-gallery" class="page">
+  <div class="page-hero" style="padding-top:68px;">
+    <div class="container">
+      <div class="section-label">Our Moments</div>
+      <h1 class="section-title" style="color:#fff;">BANUS <em>Gallery</em></h1>
+      <p class="section-sub">A visual record of our events, activities, field trips, and community moments.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="gallery-filters reveal">
+        <button class="filter-btn active" onclick="filterGallery('all',this)">All</button>
+        <button class="filter-btn" onclick="filterGallery('events',this)">Events</button>
+        <button class="filter-btn" onclick="filterGallery('lab',this)">Lab Work</button>
+        <button class="filter-btn" onclick="filterGallery('fieldwork',this)">Field Work</button>
+        <button class="filter-btn" onclick="filterGallery('social',this)">Social</button>
+        <button class="filter-btn" onclick="filterGallery('awards',this)">Awards</button>
+      </div>
+      <div class="gallery-masonry" id="galleryGrid">
+        <!-- Row of items with varied heights and colors -->
+        <div class="gallery-item" data-cat="events">
+          <div class="gallery-item-inner" style="height:220px;background:linear-gradient(135deg,#d4f5dc,#a8eab2);">
+            <div class="gallery-placeholder"><div class="gal-icon">🎤</div><div class="gal-label">Biology Awareness Week 2025</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Biology Awareness Week 2025</div></div>
+        </div>
+        <div class="gallery-item" data-cat="lab">
+          <div class="gallery-item-inner" style="height:280px;background:linear-gradient(135deg,#dce8ff,#b8d4ff);">
+            <div class="gallery-placeholder"><div class="gal-icon">🔬</div><div class="gal-label">Microbiology Lab Session</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Microbiology Lab Session</div></div>
+        </div>
+        <div class="gallery-item" data-cat="social">
+          <div class="gallery-item-inner" style="height:200px;background:linear-gradient(135deg,#fff3d4,#fde9b8);">
+            <div class="gallery-placeholder"><div class="gal-icon">⚽</div><div class="gal-label">BANUS Sports Day</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">BANUS Sports Day</div></div>
+        </div>
+        <div class="gallery-item" data-cat="fieldwork">
+          <div class="gallery-item-inner" style="height:260px;background:linear-gradient(135deg,#d4ffe8,#a8f5c4);">
+            <div class="gallery-placeholder"><div class="gal-icon">🌿</div><div class="gal-label">Field Ecology Trip</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Field Ecology Trip</div></div>
+        </div>
+        <div class="gallery-item" data-cat="events">
+          <div class="gallery-item-inner" style="height:200px;background:linear-gradient(135deg,#ffe0e0,#ffb8b8);">
+            <div class="gallery-placeholder"><div class="gal-icon">🎓</div><div class="gal-label">Career Mentorship Forum</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Career Mentorship Forum</div></div>
+        </div>
+        <div class="gallery-item" data-cat="awards">
+          <div class="gallery-item-inner" style="height:240px;background:linear-gradient(135deg,#fef3dc,#fde3a0);">
+            <div class="gallery-placeholder"><div class="gal-icon">🏆</div><div class="gal-label">Student Awards Ceremony</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Student Awards Ceremony</div></div>
+        </div>
+        <div class="gallery-item" data-cat="lab">
+          <div class="gallery-item-inner" style="height:180px;background:linear-gradient(135deg,#e8d4ff,#d0b8ff);">
+            <div class="gallery-placeholder"><div class="gal-icon">🧪</div><div class="gal-label">Biotechnology Workshop</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Biotechnology Workshop</div></div>
+        </div>
+        <div class="gallery-item" data-cat="fieldwork">
+          <div class="gallery-item-inner" style="height:300px;background:linear-gradient(135deg,#d4f0ff,#b8e4ff);">
+            <div class="gallery-placeholder"><div class="gal-icon">🐟</div><div class="gal-label">Hydrobiology Field Visit</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Hydrobiology Field Visit</div></div>
+        </div>
+        <div class="gallery-item" data-cat="social">
+          <div class="gallery-item-inner" style="height:220px;background:linear-gradient(135deg,#ffd4e8,#ffb8d4);">
+            <div class="gallery-placeholder"><div class="gal-icon">🎉</div><div class="gal-label">Annual BANUS Gala</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Annual BANUS Gala</div></div>
+        </div>
+        <div class="gallery-item" data-cat="events">
+          <div class="gallery-item-inner" style="height:260px;background:linear-gradient(135deg,#d4fff5,#a8f5e4);">
+            <div class="gallery-placeholder"><div class="gal-icon">📊</div><div class="gal-label">Research Seminar 2025</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Research Seminar 2025</div></div>
+        </div>
+        <div class="gallery-item" data-cat="awards">
+          <div class="gallery-item-inner" style="height:200px;background:linear-gradient(135deg,#fff0d4,#ffdda0);">
+            <div class="gallery-placeholder"><div class="gal-icon">🌟</div><div class="gal-label">Best Student Researcher Award</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Best Student Researcher Award</div></div>
+        </div>
+        <div class="gallery-item" data-cat="lab">
+          <div class="gallery-item-inner" style="height:240px;background:linear-gradient(135deg,#d4e8ff,#a8ccff);">
+            <div class="gallery-placeholder"><div class="gal-icon">🦠</div><div class="gal-label">Microbial Culture Lab</div></div>
+          </div>
+          <div class="gallery-overlay"><div class="gallery-overlay-text">Microbial Culture Lab</div></div>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:40px;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);">📸 Upload your own photos — contact the Publicity Secretary</p>
+    </div>
+  </section>
+</div><!-- end gallery -->
+
+<!-- ══════════════════════════════════
+     BLOG PAGE
+══════════════════════════════════ -->
+<div id="page-blog" class="page">
+  <div class="page-hero" style="padding-top:68px;">
+    <div class="container">
+      <div class="section-label">Knowledge Hub</div>
+      <h1 class="section-title" style="color:#fff;">BANUS <em>Blog</em></h1>
+      <p class="section-sub">Articles, research highlights, career tips, and news from the world of biological sciences at UoN.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="section-label reveal">Latest Posts</div>
+      <h2 class="section-title reveal">From the <em>Community</em></h2>
+      <div class="blog-grid">
+        <div class="blog-card reveal">
+          <div class="blog-card-img bio"><span>🌿</span></div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="tag">Academic</span><span class="blog-date">May 2026</span></div>
+            <div class="blog-title">How to Prepare for Your Biology Attachment: A Practical Guide</div>
+            <div class="blog-excerpt">Getting your first research placement can be daunting. Here's what BANUS members who've been through it recommend you do in the months before applications open.</div>
+            <div class="blog-read">Read More <span>→</span></div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-1">
+          <div class="blog-card-img lab"><span>🔬</span></div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="tag">Research</span><span class="blog-date">April 2026</span></div>
+            <div class="blog-title">Inside KEMRI: What Biology Students Can Expect on Attachment</div>
+            <div class="blog-excerpt">We spoke with three former KEMRI attachees from UoN's Biology department to find out what the experience is really like — and how to stand out.</div>
+            <div class="blog-read">Read More <span>→</span></div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-2">
+          <div class="blog-card-img eco"><span>🌍</span></div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="tag">Environment</span><span class="blog-date">March 2026</span></div>
+            <div class="blog-title">Conservation Biology in Kenya: Opportunities for Students</div>
+            <div class="blog-excerpt">Kenya's biodiversity is world-class. From KEFRI to NEMA, discover how Biology students can contribute to conservation while building their careers.</div>
+            <div class="blog-read">Read More <span>→</span></div>
+          </div>
+        </div>
+        <div class="blog-card reveal">
+          <div class="blog-card-img micro"><span>🦠</span></div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="tag">Science</span><span class="blog-date">March 2026</span></div>
+            <div class="blog-title">Microbiology Spotlight: New Research Emerging from UoN</div>
+            <div class="blog-excerpt">Faculty researchers and graduate students are producing exciting work in antimicrobial resistance, food microbiology, and environmental microbiology. We highlight the latest.</div>
+            <div class="blog-read">Read More <span>→</span></div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-1">
+          <div class="blog-card-img career"><span>📈</span></div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="tag">Career</span><span class="blog-date">Feb 2026</span></div>
+            <div class="blog-title">5 Things Every Biology Student Should Do Before Graduating</div>
+            <div class="blog-excerpt">From building a LinkedIn profile to attending departmental seminars, here are the five moves that will set you apart from other graduates in the biology job market.</div>
+            <div class="blog-read">Read More <span>→</span></div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-2">
+          <div class="blog-card-img sport"><span>🏃</span></div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="tag">Wellness</span><span class="blog-date">Jan 2026</span></div>
+            <div class="blog-title">Why BANUS Sports Day Is More Than Just a Game</div>
+            <div class="blog-excerpt">The annual BANUS Sports Day is a tradition that builds community across all years of study. We look at why student wellness and social bonds matter as much as academics.</div>
+            <div class="blog-read">Read More <span>→</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end blog -->
+
+<!-- ══════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero" style="padding-top:68px;">
+    <div class="container">
+      <div class="section-label">Get in Touch</div>
+      <h1 class="section-title" style="color:#fff;">Contact <em>BANUS</em></h1>
+      <p class="section-sub">Reach out to join, collaborate, ask a question, or get involved with Kenya's most vibrant Biology student association.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background:#fff;">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-label reveal">Find Us</div>
+          <h2 class="section-title reveal" style="font-size:clamp(1.5rem,2.8vw,2rem);">We'd Love to <em>Hear From You</em></h2>
+          <p style="font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:32px;" class="reveal">Whether you're a new student wanting to join, a researcher seeking collaboration, or an alumni wanting to give back — BANUS is open to you.</p>
+          <div class="contact-info-cards">
+            <div class="contact-info-card reveal"><div class="contact-icon">📧</div><div><div class="contact-label">Email</div><div class="contact-value">banus@students.uonbi.ac.ke</div></div></div>
+            <div class="contact-info-card reveal reveal-delay-1"><div class="contact-icon">📍</div><div><div class="contact-label">Location</div><div class="contact-value">Department of Biology<br>Faculty of Science and Technology<br>University of Nairobi, Nairobi, Kenya</div></div></div>
+            <div class="contact-info-card reveal reveal-delay-2"><div class="contact-icon">🕐</div><div><div class="contact-label">Office Hours</div><div class="contact-value">Monday – Friday<br>9:00 AM – 5:00 PM<br>During Academic Semester</div></div></div>
+            <div class="contact-info-card reveal reveal-delay-3"><div class="contact-icon">📱</div><div><div class="contact-label">Social Media</div><div class="contact-value">Follow us on our official BANUS social media channels for updates, events, and announcements.</div></div></div>
+          </div>
+        </div>
+        <div class="contact-form-card reveal">
+          <h3>Send a Message</h3>
+          <p>Fill in the form below and a member of the SRC will get back to you.</p>
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="e.g. Jane"></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="e.g. Wanjiku"></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="your.email@students.uonbi.ac.ke"></div>
+          <div class="form-group"><label>I am a...</label>
+            <select>
+              <option value="">Select your status</option>
+              <option>1st Year Biology Student</option>
+              <option>2nd Year Biology Student</option>
+              <option>3rd Year Biology Student</option>
+              <option>4th Year Biology Student</option>
+              <option>Postgraduate Student</option>
+              <option>Alumni</option>
+              <option>Faculty Member</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="e.g. Membership Inquiry / Collaboration"></div>
+          <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Tell us how we can help..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitForm()">Send Message ✓</button>
+          <div class="form-success" id="formSuccess">
+            <h4>🎉 Message Sent!</h4>
+            <p>Thank you for reaching out. The BANUS SRC will respond within 2–3 working days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="map-section">
+    <div class="container">
+      <div class="section-label reveal">Our Location</div>
+      <h2 class="section-title reveal">Find Us on <em>Campus</em></h2>
+      <div class="map-placeholder reveal">
+        <div class="map-icon">📍</div>
+        <div class="map-address">Department of Biology, Faculty of Science & Technology<br>University of Nairobi, Nairobi, Kenya</div>
+        <div class="map-text">Main Campus · Lower Kabete Road</div>
+      </div>
+    </div>
+  </div>
+</div><!-- end contact -->
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo-mark" style="background:var(--green);">B</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;margin-top:4px;">BANUS</div>
+        <p>Biological Association of Nairobi University Students — fostering academic excellence, career development, and social responsibility among Biology students.</p>
+        <div class="slogan">"Nurturing Biological Minds"</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a onclick="navigate('home')">Home</a></li>
+          <li><a onclick="navigate('about')">About BANUS</a></li>
+          <li><a onclick="navigate('team')">Our Team</a></li>
+          <li><a onclick="navigate('events')">Events</a></li>
+          <li><a onclick="navigate('gallery')">Gallery</a></li>
+          <li><a onclick="navigate('blog')">Blog</a></li>
+          <li><a onclick="navigate('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Partner Institutions</h4>
+        <ul>
+          <li><a>KEMRI</a></li>
+          <li><a>KALRO</a></li>
+          <li><a>ICIPE</a></li>
+          <li><a>KEPHIS</a></li>
+          <li><a>KMFRI</a></li>
+          <li><a>KEFRI</a></li>
+          <li><a>NEMA</a></li>
+          <li><a>ILRI</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a>banus@students.uonbi.ac.ke</a></li>
+          <li><a>Dept. of Biology, UoN</a></li>
+          <li><a>Faculty of Science & Tech</a></li>
+          <li><a>University of Nairobi</a></li>
+        </ul>
+        <div style="margin-top:20px;">
+          <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:.75rem;" onclick="navigate('contact')">Join BANUS</button>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">© 2026 BANUS · Biological Association of Nairobi University Students</div>
+      <div class="footer-bottom-right">University of Nairobi · Department of Biology</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+// ── PAGE NAVIGATION ──
+function navigate(page) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target page
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Update nav active states
+  document.querySelectorAll('[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  // Close mobile menu
+  document.getElementById('mobileMenu').classList.remove('open');
+  // Trigger reveals on new page
+  setTimeout(initReveals, 100);
+}
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── SCROLL REVEALS ──
+function initReveals() {
+  const els = document.querySelectorAll('.page.active .reveal:not(.on)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => obs.observe(el));
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── ACCORDION ──
+function toggleAccordion(header) {
+  const item = header.closest('.accordion-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── GALLERY FILTER ──
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    const show = cat === 'all' || item.dataset.cat === cat;
+    item.style.display = show ? 'block' : 'none';
+  });
+}
+
+// ── CONTACT FORM ──
+function submitForm() {
+  const inputs = document.querySelectorAll('#page-contact input, #page-contact select, #page-contact textarea');
+  let valid = true;
+  inputs.forEach(i => { if (!i.value.trim()) valid = false; });
+  if (!valid) { alert('Please fill in all fields before submitting.'); return; }
+  document.getElementById('formSuccess').style.display = 'block';
+  inputs.forEach(i => i.value = '');
+  setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 5000);
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  initReveals();
+  // Re-run on scroll within active page
+  window.addEventListener('scroll', initReveals, { passive: true });
+});
+</script>
+</body>
+</html>
